@@ -283,8 +283,11 @@ bindsym $mod+r mode "resize"
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-    # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    # Use Camera's screenshot service and gallery, even when Quickshell is closed.
+    # Print: all outputs. Shift+Print: select a region. Super+Print: active monitor.
+    bindsym Print exec python3 -I -B "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/scripts/camera/camera_cli.py" capture all --notify
+    bindsym Shift+Print exec python3 -I -B "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/scripts/camera/camera_cli.py" capture region --notify
+    bindsym $mod+Print exec python3 -I -B "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/scripts/camera/camera_cli.py" capture focused --notify
 
 include /etc/sway/config.d/*
 
